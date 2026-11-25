@@ -374,6 +374,10 @@
       align-items: start;
     }
 
+    .rr-about .story-grid + .story-grid {
+      margin-top: 60px;
+    }
+
     .rr-about .story-label {
       position: sticky;
       top: 30px;
@@ -768,7 +772,7 @@
             </span>
 
             <h2>
-              More than technology.
+              Meet Our Founder
             </h2>
 
           </div>
@@ -777,37 +781,43 @@
           <div class="story-content rr-reveal">
 
             <p>
-              R&R grew out of a long-standing curiosity about how
-              things work.
+
+As a child Rose always had a book in her hands, and she read so quickly and so closely that she still finishes two pages while the rest of us are halfway through the first paragraph. That early love of language grew into a gift. Over her career she has worked with for-profit companies and nonprofits across the United States, and she has held almost every role along the way, from volunteer to director. That range gives her something few consultants have: she knows firsthand what it takes to keep an organization running, growing and delivering on its promises, at every level.
+
+People who work with her notice her mind first. She is sharp, strategic and remarkably quick, and she sees the whole picture, the details inside it and the next ten moves at once. She takes on complex problems and turns them into clear plans, then follows those plans until they produce results. Where others see chaos, she sees structure. Where others see obstacles, she has already found the way around them.
+
+Her gift for words sets her apart even more. A lifelong reader and natural writer, she can explain a complicated idea simply and persuasively and leave nothing out. Grant proposals, business plans, websites and reports all get the same thing from her: language that is clear, compelling and built to win support.
+
+Why that matters to you: when you work with R&R Consulting Group, you're not getting someone learning on your project. You're getting a strategist who has been in your shoes, understands your challenges, and knows how to turn your goals into results you can measure.
             </p>
 
-            <p>
-              Our senior developer started working with computers around
-              the year 2000, learning C and Visual Basic. A few years
-              later, in school, he continued with Turbo Pascal. What
-              began as an interest in programming quickly became
-              something much bigger: a fascination with how all the
-              different parts of a system connect to one another and
-              eventually become a product that people can actually use.
-            </p>
+          </div>
 
-            <p>
-              That way of thinking has stayed with us. We don't see a
-              website as just a collection of pages, or a database as
-              just a place to store information. We look at how the
-              pieces work together, how people use them, where things
-              become difficult, and how a better system can make
-              someone's work easier.
-            </p>
+        </div>
 
-            <p>
-              Over the years, that interest developed into experience
-              with database development, website development, production
-              systems, graphic design, and organizational technology.
-            </p>
 
-            <p>
-              But technology is only one part of who we are.
+        <div class="story-grid">
+
+          <div class="story-label rr-reveal">
+
+            <h2>
+              Meet Our Senior Developer
+            </h2>
+
+          </div>
+
+
+          <div class="story-content rr-reveal">
+
+
+<p>
+             Misa is our senior developer who wrote his first lines of code around 2000, learning C and Visual Basic, and later Turbo Pascal in school. That early interest in code soon became a lifelong fascination: how the separate parts of a system connect and work together, and how they become something real people can rely on every day. Over more than two decades that fascination has grown into deep, hands-on experience in database development, website development, production systems, graphic design and organizational technology.
+
+That experience shapes how he works. A website is more than a collection of pages, and a database is more than a place to store information. Misa studies how the pieces fit together, how people actually use them, where things get frustrating, and how a better system can make someone's work easier.
+
+What makes his work truly different is that he is also an artist. For about 17 years he has painted in watercolor and developed a personal style inspired by the Mayan Cosmovision. Misa brings the same eye to every system he builds. Composition, balance, color, detail and meaning matter as much in a website or database as they do on paper. To him, a well-built system is a work of art: every part has a purpose, everything flows, and the person using it feels the difference even without knowing why.
+
+That's what our clients get: technology that is solid, carefully engineered and dependable, designed by someone who sees beauty in how things work. The result is a system that works well and is a pleasure to use.
             </p>
 
           </div>
@@ -1264,6 +1274,24 @@
     */
 
     document.addEventListener("DOMContentLoaded", function () {
+
+      const nav = document.getElementById("siteNav");
+      const navToggle = document.getElementById("navToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      if (nav && navToggle && navLinks) {
+        navToggle.addEventListener("click", function () {
+          const isOpen = nav.classList.toggle("is-open");
+          navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            nav.classList.remove("is-open");
+            navToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
 
       const elements = document.querySelectorAll(
         ".rr-about .rr-reveal"
