@@ -429,6 +429,22 @@
   .hud__brand img{height:32px;width:auto;}
   .hud-btn{white-space:nowrap;}
 
+/* ---------- Full bios (Read full story) ---------- */
+.bio{margin-top:1.2rem;padding-top:1rem;border-top:1px dashed var(--line);}
+.bio summary{cursor:pointer;list-style:none;font-weight:600;font-size:.92rem;color:var(--brass-light);}
+.bio summary::-webkit-details-marker{display:none;}
+.bio summary::after{content:" ↓";}
+.bio[open] summary::after{content:" ↑";}
+.bio .less, .bio[open] .more{display:none;}
+.bio[open] .less{display:inline;}
+.bio[open] .bio__text{animation:rise .4s var(--ease);}
+.bio__text{margin-top:1rem;}
+/* show only the bio in the current language */
+html[lang="es"] .bio__text[lang="en"],
+html[lang="en"] .bio__text[lang="es"]{display:none;}
+
+
+
   /* ---------- Responsive ---------- */
   @media (max-width:900px){
     .menu-wrap{grid-template-columns:1fr;}
